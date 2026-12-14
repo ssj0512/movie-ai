@@ -330,76 +330,40 @@ def render_movie_cards(movie_indices, scores=None, reasons=None, columns=5):
         reason_html = f'<div class="movie-reason">{html.escape(reasons[index])}</div>' if index in reasons else ""
         rating_text = f"⭐ {rating:.1f} / 10" if rating > 0 else "평점 정보 없음"
 
-        cards.append(f"""
-        <div class="movie-card">
-            <div class="poster-container">{poster_html}</div>
-            <div class="movie-content">
-                <div class="movie-title">{title}</div>
-                <div class="movie-meta">📅 {year}</div>
-                <div class="movie-rating">{rating_text}</div>
-                <div class="movie-ott">📺 KR OTT: {ott_text}</div>
-                {score_html}
-                <div class="movie-overview">{overview if overview else "줄거리 정보 없음"}</div>
-                {reason_html}
-            </div>
-        </div>
-        """)
+        card_item = (
+            f'<div class="movie-card">'
+            f'<div class="poster-container">{poster_html}</div>'
+            f'<div class="movie-content">'
+            f'<div class="movie-title">{title}</div>'
+            f'<div class="movie-meta">📅 {year}</div>'
+            f'<div class="movie-rating">{rating_text}</div>'
+            f'<div class="movie-ott">📺 KR OTT: {ott_text}</div>'
+            f'{score_html}'
+            f'<div class="movie-overview">{overview if overview else "줄거리 정보 없음"}</div>'
+            f'{reason_html}'
+            f'</div></div>'
+        )
+        cards.append(card_item)
 
-    card_html = f"""
-    <style>
-    .movie-grid {{
-        display: grid;
-        grid-template-columns: repeat({columns}, minmax(0, 1fr));
-        gap: 16px;
-        width: 100%;
-        margin: 12px 0;
-    }}
-    .movie-card {{
-        background: #20242b;
-        color: white;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.2);
-        border: 1px solid #3b414b;
-    }}
-    .poster-container {{
-        width: 100%;
-        aspect-ratio: 2 / 3;
-        background: #343a40;
-    }}
-    .movie-poster {{
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }}
-    .poster-empty {{
-        width: 100%;
-        height: 100%;
-        min-height: 180px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #bbbbbb;
-    }}
-    .movie-content {{ padding: 12px; }}
-    .movie-title {{ font-size: 15px; font-weight: bold; margin-bottom: 6px; line-height: 1.4; }}
-    .movie-meta {{ color: #d1d5db; font-size: 12px; margin-bottom: 4px; }}
-    .movie-rating {{ color: #ffd166; font-size: 13px; margin-bottom: 6px; }}
-    .movie-ott {{
-        background: #2d333f; color: #7dd3fc; font-size: 11px;
-        padding: 4px 7px; border-radius: 6px; margin-bottom: 8px;
-    }}
-    .movie-score {{ color: #8fd3ff; font-weight: bold; font-size: 12px; margin-bottom: 8px; }}
-    .movie-overview {{
-        font-size: 12px; line-height: 1.5; color: #dddddd;
-        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
-    }}
-    .movie-reason {{ font-size: 11px; color: #a7e8b0; margin-top: 8px; line-height: 1.4; }}
-    @media(max-width: 900px) {{ .movie-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
-    </style>
-    <div class="movie-grid">{''.join(cards)}</div>
-    """
+    card_html = (
+        f'<style>'
+        f'.movie-grid {{ display: grid; grid-template-columns: repeat({columns}, minmax(0, 1fr)); gap: 16px; width: 100%; margin: 12px 0; }}'
+        f'.movie-card {{ background: #20242b; color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.2); border: 1px solid #3b414b; }}'
+        f'.poster-container {{ width: 100%; aspect-ratio: 2 / 3; background: #343a40; }}'
+        f'.movie-poster {{ width: 100%; height: 100%; object-fit: cover; display: block; }}'
+        f'.poster-empty {{ width: 100%; height: 100%; min-height: 180px; display: flex; align-items: center; justify-content: center; color: #bbbbbb; }}'
+        f'.movie-content {{ padding: 12px; }}'
+        f'.movie-title {{ font-size: 15px; font-weight: bold; margin-bottom: 6px; line-height: 1.4; }}'
+        f'.movie-meta {{ color: #d1d5db; font-size: 12px; margin-bottom: 4px; }}'
+        f'.movie-rating {{ color: #ffd166; font-size: 13px; margin-bottom: 6px; }}'
+        f'.movie-ott {{ background: #2d333f; color: #7dd3fc; font-size: 11px; padding: 4px 7px; border-radius: 6px; margin-bottom: 8px; }}'
+        f'.movie-score {{ color: #8fd3ff; font-weight: bold; font-size: 12px; margin-bottom: 8px; }}'
+        f'.movie-overview {{ font-size: 12px; line-height: 1.5; color: #dddddd; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }}'
+        f'.movie-reason {{ font-size: 11px; color: #a7e8b0; margin-top: 8px; line-height: 1.4; }}'
+        f'@media(max-width: 900px) {{ .movie-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}'
+        f'</style>'
+        f'<div class="movie-grid">{"".join(cards)}</div>'
+    )
     st.markdown(card_html, unsafe_allow_html=True)
 
 
