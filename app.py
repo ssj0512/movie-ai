@@ -448,7 +448,7 @@ with tab2:
         "액션": ["action"], "공포": ["horror"], "모험": ["adventure"],
         "판타지": ["fantasy"], "범죄": ["crime"]
     }
-    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
+    st.warning("⚠️ 반드시 정확한 영화 키워드을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t2 = st.text_input("검색어를 쉼표(,)로 구분해 입력하세요", placeholder="예: 우주, time travel, SF", key="t2")
     if st.button("키워드로 검색하기", key="b2", type="primary"):
         if t2:
