@@ -407,6 +407,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 
 # --- TAB 1: 유사 영화 추천 ---
 with tab1:
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t1 = st.text_input("좋아하는 영화 제목을 입력하세요 (영문 권장)", placeholder="예: Inception, Interstellar, Parasite", key="t1")
     if st.button("유사 영화 추천받기", key="b1", type="primary"):
         if t1:
@@ -447,6 +448,7 @@ with tab2:
         "액션": ["action"], "공포": ["horror"], "모험": ["adventure"],
         "판타지": ["fantasy"], "범죄": ["crime"]
     }
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t2 = st.text_input("검색어를 쉼표(,)로 구분해 입력하세요", placeholder="예: 우주, time travel, SF", key="t2")
     if st.button("키워드로 검색하기", key="b2", type="primary"):
         if t2:
@@ -484,6 +486,7 @@ with tab2:
 
 # --- TAB 3: 취향 벡터 합성 추천 ---
 with tab3:
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     st.markdown("좋아하는 인생 영화 여러 편과 각각의 별점을 입력하면 **가중 L2 정규화 취향 벡터**를 합성해 추천합니다.")
     c1, c2 = st.columns([3, 1])
     with c1:
@@ -543,6 +546,7 @@ with tab3:
 
 # --- TAB 4: 분위기/줄거리 자연어 검색 ---
 with tab4:
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t4 = st.text_input(
         "원하는 영화의 줄거리나 분위기를 문장으로 입력하세요",
         placeholder="예: A lonely astronaut surviving on Mars using science and hope",
@@ -567,6 +571,7 @@ with tab4:
 
 # --- TAB 5: 영화 키워드 추출 & TF-IDF 분석 ---
 with tab5:
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t5 = st.text_input("키워드를 추출할 영화 제목을 입력하세요", placeholder="예: Interstellar", key="t5")
     if st.button("TF-IDF 키워드 분석", key="b5", type="primary"):
         if t5.strip():
@@ -593,6 +598,7 @@ with tab5:
 
 # --- TAB 6: 영화 상세 정보 & 한국(KR) OTT 조회 ---
 with tab6:
+    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t6 = st.text_input("상세 정보 및 한국 OTT를 확인할 영화 제목", placeholder="예: Parasite", key="t6")
     if st.button("상세 정보 조회", key="b6", type="primary"):
         if t6.strip():
