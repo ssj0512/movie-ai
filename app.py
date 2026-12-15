@@ -546,7 +546,7 @@ with tab3:
 
 # --- TAB 4: 분위기/줄거리 자연어 검색 ---
 with tab4:
-    st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
+    st.warning("⚠️ 반드시 정확한 분위기/줄거리를 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
     t4 = st.text_input(
         "원하는 영화의 줄거리나 분위기를 문장으로 입력하세요",
         placeholder="예: A lonely astronaut surviving on Mars using science and hope",
