@@ -408,7 +408,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # --- TAB 1: 유사 영화 추천 ---
 with tab1:
     st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
-    t1 = st.text_input("좋아하는 영화 제목을 입력하세요", placeholder="예: Spider-Man: Brand New Day, Harry Potter and the Chamber of Secrets", key="t1")
+    t1 = st.text_input("좋아하는 영화 제목을 입력하세요", placeholder="예: Spider-Man: Brand New Day, The Shawshank Redemption", key="t1")
     if st.button("유사 영화 추천받기", key="b1", type="primary"):
         if t1:
             idx, matches = search_movie_candidates(t1)
@@ -490,7 +490,7 @@ with tab3:
     st.markdown("좋아하는 인생 영화 여러 편과 각각의 별점을 입력하면 **가중 L2 정규화 취향 벡터**를 합성해 추천합니다.")
     c1, c2 = st.columns([3, 1])
     with c1:
-        m1 = st.text_input("영화 1", placeholder="예: Avatar", key="m1")
+        m1 = st.text_input("영화 1", placeholder="예: Harry Potter and the Chamber of Secrets", key="m1")
         m2 = st.text_input("영화 2", placeholder="예: Interstellar", key="m2")
         m3 = st.text_input("영화 3 (선택)", placeholder="예: Inception", key="m3")
     with c2:
@@ -572,7 +572,7 @@ with tab4:
 # --- TAB 5: 영화 키워드 추출 & TF-IDF 분석 ---
 with tab5:
     st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
-    t5 = st.text_input("키워드를 추출할 영화 제목을 입력하세요", placeholder="예: Interstellar", key="t5")
+    t5 = st.text_input("키워드를 추출할 영화 제목을 입력하세요", placeholder="예: about time", key="t5")
     if st.button("TF-IDF 키워드 분석", key="b5", type="primary"):
         if t5.strip():
             idx, _ = search_movie_candidates(t5)
