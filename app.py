@@ -408,7 +408,7 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # --- TAB 1: 유사 영화 추천 ---
 with tab1:
     st.warning("⚠️ 반드시 정확한 영화 제목을 영어로 입력해 주세요! 철자나 띄어쓰기가 다르면 검색되지 않을수 있습니다.")
-    t1 = st.text_input("좋아하는 영화 제목을 입력하세요", placeholder="예: Spider-Man: Brand New Day, Harry Potter and the Philosopher's Stone", key="t1")
+    t1 = st.text_input("좋아하는 영화 제목을 입력하세요", placeholder="예: Spider-Man: Brand New Day, Harry Potter and the Chamber of Secrets", key="t1")
     if st.button("유사 영화 추천받기", key="b1", type="primary"):
         if t1:
             idx, matches = search_movie_candidates(t1)
